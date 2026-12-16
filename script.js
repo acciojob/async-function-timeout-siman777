@@ -4,8 +4,11 @@ const output = document.querySelector("#output");
 
 function fetchData() {
 	const message = document.querySelector("#text").value.trim();
-	const delay = Number(document.querySelector("#delay").value.trim());
+	const delayInput = document.querySelector("#delay").value.trim();
+	const delay=Number(delayInput);
 
+	if(message==="") throw new Error("plz enter the message; it can not be empty")
+	if(delay==="" || !Number.isFinite(delay) || delay<0) thow new Error("Please enter a valid delay of 0 or more.");
 	return new Promise((resolve, reject) => {
 		setTimeout(() => {
 			resolve(message);
